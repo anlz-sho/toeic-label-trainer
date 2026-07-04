@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>ラベル反射ドリル — TOEIC Part3・4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#10141d;
+  --panel:#181e2b;
+  --panel2:#1f2735;
+  --line:#2a3446;
+  --text:#e8ecf4;
+  --dim:#8b96ab;
+  --amber:#ffb454;      /* ON AIR ランプ */
+  --amber-dim:#8a6430;
+  --good:#5dd39e;
+  --miss:#ff6b7a;
+  --jp:'Zen Kaku Gothic New',sans-serif;
+  --mono:'IBM Plex Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  background:var(--bg);color:var(--text);font-family:var(--jp);
+  max-width:480px;margin:0 auto;min-height:100dvh;
+  display:flex;flex-direction:column;
+  overscroll-behavior:none;
+}
+/* ---------- header ---------- */
+header{
+  display:flex;align-items:center;gap:10px;
+  padding:14px 18px 10px;
+}
+.lamp{
+  width:10px;height:10px;border-radius:50%;
+  background:var(--amber);box-shadow:0 0 8px var(--amber);
+  animation:pulse 2.4s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+header h1{font-size:14px;font-weight:700;letter-spacing:.06em}
+header .sub{font-family:var(--mono);font-size:10px;color:var(--dim);margin-left:auto;letter-spacing:.08em}
+main{flex:1;padding:6px 18px 28px;display:flex;flex-direction:column}
+/* ---------- home ---------- */
+.mode-card{
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:16px 18px;margin-bottom:12px;cursor:pointer;
+  transition:transform .08s,border-color .15s;
+}
+.mode-card:active{transform:scale(.98);border-color:var(--amber-dim)}
+.mode-card h2{font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px}
+.mode-card h2 .tag{
+  font-family:var(--mono);font-size:9px;font-weight:500;color:var(--amber);
+  border:1px solid var(--amber-dim);border-radius:4px;padding:2px 6px;letter-spacing:.1em;
+}
+.mode-card p{font-size:12px;color:var(--dim);margin-top:6px;line-height:1.6}
+.home-stats{
+  display:flex;gap:10px;margin:4px 0 16px;
+}
+.hs{
+  flex:1;background:var(--panel);border:1px solid var(--line);border-radius:12px;
+  padding:10px 12px;text-align:center;
+}
+.hs .v{font-family:var(--mono);font-size:20px;font-weight:600;color:var(--amber)}
+.hs .l{font-size:10px;color:var(--dim);margin-top:2px}
+.weak-box{margin-top:8px}
+.weak-box h3{font-size:12px;color:var(--dim);font-weight:500;margin-bottom:8px;letter-spacing:.05em}
+.weak-item{
+  display:flex;justify-content:space-between;align-items:center;
+  background:var(--panel);border:1px solid var(--line);border-radius:10px;
+  padding:9px 12px;margin-bottom:6px;font-size:12px;
+}
+.weak-item .q{font-family:var(--mono);font-size:11px;color:var(--text);flex:1;margin-right:8px}
+.weak-item .lab{color:var(--amber);font-size:11px;white-space:nowrap}
+.link-row{margin-top:14px;text-align:center}
+.link-row button{
+  background:none;border:none;color:var(--dim);font-family:var(--jp);
+  font-size:12px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;
+}
+/* ---------- drill ---------- */
+.drill-top{
+  display:flex;align-items:center;justify-content:space-between;
+  font-family:var(--mono);font-size:11px;color:var(--dim);
+  margin-bottom:8px;letter-spacing:.05em;
+}
+.drill-top .quit{background:none;border:none;color:var(--dim);font-size:16px;cursor:pointer;padding:4px 8px}
+.timebar{
+  height:4px;border-radius:2px;background:var(--panel2);overflow:hidden;margin-bottom:20px;
+}
+.timebar .fill{
+  height:100%;background:var(--amber);width:100%;
+  transform-origin:left;
+}
+.prompt-zone{min-height:130px;display:flex;flex-direction:column;justify-content:center;margin-bottom:8px}
+.prompt-kicker{font-size:11px;color:var(--dim);letter-spacing:.1em;margin-bottom:10px}
+.prompt-en{
+  font-family:var(--mono);font-size:19px;font-weight:500;line-height:1.5;color:var(--text);
+}
+.prompt-en .hl{color:var(--amber)}
+.prompt-jp{font-size:13px;color:var(--dim);margin-top:8px}
+.judge{
+  height:34px;display:flex;align-items:center;gap:10px;
+  font-family:var(--mono);font-size:15px;font-weight:600;letter-spacing:.15em;
+  margin-bottom:8px;
+}
+.judge .rt{font-size:11px;font-weight:400;color:var(--dim);letter-spacing:.05em}
+.judge.perfect{color:var(--amber)}
+.judge.good{color:var(--good)}
+.judge.slow{color:var(--dim)}
+.judge.miss{color:var(--miss)}
+.choices{display:flex;flex-direction:column;gap:9px}
+.choices.grid2{display:grid;grid-template-columns:1fr 1fr}
+.choice{
+  background:var(--panel);border:1px solid var(--line);border-radius:12px;
+  padding:13px 14px;font-family:var(--jp);font-size:14px;font-weight:500;
+  color:var(--text);text-align:left;cursor:pointer;line-height:1.5;
+  transition:border-color .12s,background .12s;
+}
+.choice:active{background:var(--panel2)}
+.choice.correct{border-color:var(--good);background:rgba(93,211,158,.08)}
+.choice.wrong{border-color:var(--miss);background:rgba(255,107,122,.08)}
+.choice.dimmed{opacity:.35}
+.choice.small{font-size:12.5px;padding:11px 13px}
+.wait-reveal{
+  margin-top:14px;background:var(--panel2);border-left:3px solid var(--amber);
+  border-radius:0 10px 10px 0;padding:11px 13px;font-size:12.5px;line-height:1.7;color:var(--text);
+  animation:fadein .25s ease;
+}
+.wait-reveal .wl{color:var(--amber);font-size:10px;letter-spacing:.1em;display:block;margin-bottom:3px}
+@keyframes fadein{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.next-hint{text-align:center;color:var(--dim);font-size:11px;margin-top:14px}
+/* ---------- result ---------- */
+.result{display:flex;flex-direction:column;align-items:center;padding-top:24px}
+.result h2{font-size:14px;color:var(--dim);font-weight:500;letter-spacing:.15em;margin-bottom:18px}
+.result .big{font-family:var(--mono);font-size:52px;font-weight:600;color:var(--amber)}
+.result .big small{font-size:20px;color:var(--dim)}
+.result .avg{font-family:var(--mono);font-size:13px;color:var(--dim);margin:8px 0 24px}
+.result-list{width:100%;margin-bottom:20px}
+.rl{
+  display:flex;align-items:center;gap:10px;
+  padding:8px 4px;border-bottom:1px solid var(--line);font-size:12px;
+}
+.rl .mark{font-family:var(--mono);font-size:10px;width:52px;flex-shrink:0;letter-spacing:.05em}
+.rl .mark.perfect{color:var(--amber)}
+.rl .mark.good{color:var(--good)}
+.rl .mark.slow{color:var(--dim)}
+.rl .mark.miss{color:var(--miss)}
+.rl .qq{font-family:var(--mono);font-size:11px;flex:1;color:var(--text)}
+.rl .ll{color:var(--dim);white-space:nowrap}
+.btn{
+  width:100%;background:var(--amber);color:#14100a;border:none;border-radius:12px;
+  padding:15px;font-family:var(--jp);font-size:15px;font-weight:700;cursor:pointer;
+}
+.btn.ghost{background:none;border:1px solid var(--line);color:var(--dim);margin-top:10px;font-weight:500}
+/* ---------- reference ---------- */
+.ref-group{margin-bottom:20px}
+.ref-group h3{font-size:12px;color:var(--amber);letter-spacing:.08em;margin-bottom:8px;font-weight:700}
+.ref-item{
+  background:var(--panel);border:1px solid var(--line);border-radius:10px;
+  padding:10px 12px;margin-bottom:7px;
+}
+.ref-item .rq{font-family:var(--mono);font-size:12px;margin-bottom:4px}
+.ref-item .rw{font-size:11.5px;color:var(--dim);line-height:1.6}
+.ref-item .rw b{color:var(--text);font-weight:500}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="lamp"></div>
+  <h1>ラベル反射ドリル</h1>
+  <div class="sub">PART 3 / 4</div>
+</header>
+<main id="main"></main>
+
+<script>
+/* ================= DATA (Notion: Part3・4 設問ラベル集) ================= */
+const Q = [
+ {id:"call",    en:"<span class=hl>Why</span> is the man <span class=hl>calling</span>?", plain:"Why is the man calling?", label:"目的", wait:"冒頭の I'm calling to... / I'm calling about... / I wanted to... を待つ"},
+ {id:"announce",en:"<span class=hl>Why</span> is the speaker <span class=hl>making the announcement</span>?", plain:"Why is the speaker making the announcement?", label:"放送の目的", wait:"Part4の最初の1文を待つ"},
+ {id:"purpose", en:"What is the <span class=hl>purpose of the message</span>?", plain:"What is the purpose of the message?", label:"メッセージの目的", wait:"留守電・案内の冒頭の用件を待つ"},
+ {id:"discuss", en:"What are the speakers <span class=hl>mainly discussing</span>?", plain:"What are the speakers mainly discussing?", label:"主題", wait:"冒頭2往復の共通名詞を待つ"},
+ {id:"mainly",  en:"What is the talk <span class=hl>mainly</span> about?", plain:"What is the talk mainly about?", label:"主題", wait:"最初の1〜2文で何の話か取る"},
+ {id:"problem", en:"What <span class=hl>problem</span> does the woman mention?", plain:"What problem does the woman mention?", label:"問題", wait:"but / unfortunately / however / actually / I'm afraid の後を待つ"},
+ {id:"concern", en:"What is the man <span class=hl>concerned</span> about?", plain:"What is the man concerned about?", label:"懸念", wait:"worried / concerned / issue / problem の周辺を待つ"},
+ {id:"apology", en:"Why does the speaker <span class=hl>apologize</span>?", plain:"Why does the speaker apologize?", label:"謝罪理由", wait:"sorry / apologize の直後を待つ"},
+ {id:"reject",  en:"Why does the man <span class=hl>reject</span> the suggestion?", plain:"Why does the man reject the suggestion?", label:"断る理由", wait:"but / unfortunately / actually の後を待つ"},
+ {id:"next",    en:"What will the woman probably do <span class=hl>next</span>?", plain:"What will the woman probably do next?", label:"次の行動", wait:"最後の I'll... / Let me... / I'm going to... を待つ"},
+ {id:"willdo",  en:"What does the man say he <span class=hl>will do</span>?", plain:"What does the man say he will do?", label:"男性がすること", wait:"I'll... の直後を待つ"},
+ {id:"asked",   en:"What are the <span class=hl>listeners asked</span> to do?", plain:"What are the listeners asked to do?", label:"聞き手の行動", wait:"Please... / Make sure to... / Don't forget to... を待つ"},
+ {id:"suggest", en:"What does the woman <span class=hl>suggest</span>?", plain:"What does the woman suggest?", label:"提案", wait:"Why don't you...? / You should... / How about...? / I'd recommend... を待つ"},
+ {id:"recommend",en:"What does the man <span class=hl>recommend</span>?", plain:"What does the man recommend?", label:"おすすめ", wait:"recommend / suggest / should の後を待つ"},
+ {id:"request", en:"What does the man <span class=hl>ask the woman</span> to do?", plain:"What does the man ask the woman to do?", label:"依頼", wait:"Could you...? / Would you...? / Please... / I need you to... を待つ"},
+ {id:"want",    en:"What does the woman <span class=hl>want</span>?", plain:"What does the woman want?", label:"要求", wait:"want / need / would like の後を待つ"},
+ {id:"offer",   en:"What does the woman <span class=hl>offer</span> to do?", plain:"What does the woman offer to do?", label:"申し出", wait:"I'll... / I can... / Let me... / Do you want me to...? を待つ"},
+ {id:"receive", en:"What will the listeners <span class=hl>receive</span>?", plain:"What will the listeners receive?", label:"もらえるもの", wait:"voucher / coupon / meal / discount / complimentary を待つ"},
+ {id:"where",   en:"<span class=hl>Where</span> most likely are the speakers?", plain:"Where most likely are the speakers?", label:"場所", wait:"最初の状況語・職業語・施設語を待つ"},
+ {id:"who",     en:"<span class=hl>Who</span> most likely is the listener?", plain:"Who most likely is the listener?", label:"聞き手", wait:"冒頭の呼びかけ・話の対象を待つ"},
+ {id:"company", en:"What <span class=hl>type of company</span> is being discussed?", plain:"What type of company is being discussed?", label:"会社の種類", wait:"商品・サービス名を待つ"},
+ {id:"ad",      en:"What is being <span class=hl>advertised</span>?", plain:"What is being advertised?", label:"広告対象", wait:"広告されているサービス・商品を待つ"},
+ {id:"imply",   en:"What does the man <span class=hl>imply</span>?", plain:"What does the man imply?", label:"気持ち・状況", wait:"発言の直前・直後から、直接言っていない前提を読む"},
+ {id:"suggested",en:"What is <span class=hl>suggested</span> about the company?", plain:"What is suggested about the company?", label:"推測", wait:"本文そのままではなく、言い換えを探す"},
+ {id:"quote",   en:"What does the man mean when he says, <span class=hl>\u201c...\u201d</span>?", plain:"What does the man mean when he says, \u201c...\u201d?", label:"quote問題", wait:"その一文だけで考えず、直前の状況と直後の展開を見る"},
+ {id:"graphic1",en:"<span class=hl>Look at the graphic.</span> Which option will be selected?", plain:"Look at the graphic. Which option will be selected?", label:"条件照合", wait:"図の違いを先に見て、音声の条件に合うものを選ぶ"},
+ {id:"graphic2",en:"<span class=hl>Look at the graphic.</span> Which schedule is correct?", plain:"Look at the graphic. Which schedule is correct?", label:"時間照合", wait:"日付・時間・変更後の予定を待つ"},
+ {id:"graphic3",en:"<span class=hl>Look at the graphic.</span> Which route will the listeners take first?", plain:"Look at the graphic. Which route will the listeners take first?", label:"経路照合", wait:"first / after that / then / instead of を待つ"},
+];
+const SIGNALS = [
+ {sig:"I'm calling to...", next:"電話の目的", use:"Why is the man calling?"},
+ {sig:"I wanted to...", next:"用件・目的", use:"Why / purpose"},
+ {sig:"but / however", next:"逆接・問題・断り", use:"problem / reject / concern"},
+ {sig:"unfortunately", next:"悪い知らせ・問題", use:"problem / apologize / delay"},
+ {sig:"actually", next:"予定変更・断り・訂正", use:"problem / reject"},
+ {sig:"I'm afraid...", next:"悪い知らせ", use:"problem / unavailable"},
+ {sig:"You should...", next:"提案・助言", use:"suggest / recommend / advice"},
+ {sig:"Why don't you...?", next:"提案", use:"suggest"},
+ {sig:"How about...?", next:"提案", use:"suggest"},
+ {sig:"I'll...", next:"次の行動・申し出", use:"next / offer"},
+ {sig:"Let me...", next:"申し出", use:"offer / next"},
+ {sig:"Please...", next:"聞き手への指示", use:"asked to do / should do"},
+ {sig:"Make sure to...", next:"注意・指示", use:"asked to do / remind"},
+ {sig:"Don't forget to...", next:"注意・指示", use:"asked to do / remind"},
+ {sig:"That's a relief.", next:"安心した理由", use:"relieved / imply"},
+ {sig:"Luckily / Fortunately", next:"良い展開", use:"relieved / positive"},
+];
+const ALL_LABELS = [...new Set(Q.map(q=>q.label))];
+const ALL_NEXT = [...new Set(SIGNALS.map(s=>s.next))];
+
+/* ================= stats (localStorage) ================= */
+const KEY="toeic-label-drill-v1";
+let stats = load();
+function load(){ try{return JSON.parse(localStorage.getItem(KEY))||{items:{},rounds:0,best:null}}catch(e){return{items:{},rounds:0,best:null}} }
+function save(){ localStorage.setItem(KEY,JSON.stringify(stats)) }
+function itemStat(id){ return stats.items[id] || (stats.items[id]={seen:0,ok:0,ms:0}) }
+function weakList(){
+  return Q.filter(q=>{
+    const s=stats.items[q.id];
+    return s && s.seen>=2 && (s.ok/s.seen)<0.75;
+  }).sort((a,b)=>{
+    const sa=stats.items[a.id], sb=stats.items[b.id];
+    return (sa.ok/sa.seen)-(sb.ok/sb.seen);
+  });
+}
+
+/* ================= util ================= */
+const main = document.getElementById("main");
+const shuffle = a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function pickN(arr, n, exclude){ return shuffle(arr.filter(x=>!exclude.includes(x))).slice(0,n) }
+function weightedRound(n){
+  // 弱点は重み増し
+  const pool=[];
+  Q.forEach(q=>{
+    const s=stats.items[q.id];
+    let w=1;
+    if(s && s.seen>=2){ const acc=s.ok/s.seen; if(acc<0.5)w=4; else if(acc<0.75)w=3; else if(acc<1)w=2; }
+    else if(!s) w=2; // 未出題も出やすく
+    for(let i=0;i<w;i++)pool.push(q);
+  });
+  const out=[],used=new Set();
+  for(const q of shuffle(pool)){ if(!used.has(q.id)){used.add(q.id);out.push(q);if(out.length>=n)break;} }
+  return out;
+}
+
+/* ================= HOME ================= */
+function home(){
+  const w = weakList();
+  const total = Object.values(stats.items).reduce((a,s)=>a+s.seen,0);
+  const ok = Object.values(stats.items).reduce((a,s)=>a+s.ok,0);
+  const acc = total? Math.round(ok/total*100) : 0;
+  main.innerHTML = `
+    <div class="home-stats">
+      <div class="hs"><div class="v">${stats.rounds}</div><div class="l">ラウンド</div></div>
+      <div class="hs"><div class="v">${acc}<small style="font-size:11px">%</small></div><div class="l">通算正答率</div></div>
+      <div class="hs"><div class="v">${stats.best!=null? (stats.best/1000).toFixed(2):"–"}</div><div class="l">最速平均(秒)</div></div>
+    </div>
+    <div class="mode-card" onclick="startLabel()">
+      <h2>ラベル瞬答 <span class="tag">SPEED</span></h2>
+      <p>設問を見た瞬間にラベルをタップ。2秒以内でPERFECT。先読みの反射をつくる基本ドリル。</p>
+    </div>
+    <div class="mode-card" onclick="startWait()">
+      <h2>待ち方ドリル <span class="tag">STRATEGY</span></h2>
+      <p>その設問なら音声のどこで何を待つか。「待ち伏せポイント」を選ぶ。</p>
+    </div>
+    <div class="mode-card" onclick="startSignal()">
+      <h2>合図キャッチ <span class="tag">SIGNAL</span></h2>
+      <p>unfortunately / I'll... などのキラー合図を見て、次に何が来るかを即答。</p>
+    </div>
+    ${ w.length? `<div class="weak-box"><h3>弱点（正答率75%未満）</h3>${
+        w.slice(0,5).map(q=>`<div class="weak-item"><span class="q">${q.plain}</span><span class="lab">${q.label}</span></div>`).join("")
+      }</div>` : "" }
+    <div class="link-row"><button onclick="reference()">ラベル一覧を見る</button></div>
+  `;
+}
+
+/* ================= 共通ドリルエンジン ================= */
+let round=null, timerRAF=null, tStart=0, timeoutId=null;
+
+function drillFrame(modeName, i, n, promptHTML, choicesHTML, limitMs){
+  main.innerHTML = `
+    <div class="drill-top">
+      <span>${modeName}　${i+1} / ${n}</span>
+      <button class="quit" onclick="quitDrill()">✕</button>
+    </div>
+    <div class="timebar"><div class="fill" id="tfill"></div></div>
+    <div class="prompt-zone">${promptHTML}</div>
+    <div class="judge" id="judge"></div>
+    <div id="choicewrap">${choicesHTML}</div>
+    <div id="extra"></div>
+  `;
+  // timer
+  const fill=document.getElementById("tfill");
+  tStart=performance.now();
+  cancelAnimationFrame(timerRAF); clearTimeout(timeoutId);
+  if(limitMs){
+    const tick=()=>{ const p=Math.max(0,1-(performance.now()-tStart)/limitMs); fill.style.transform=`scaleX(${p})`;
+      fill.style.background = p<0.25? "var(--miss)" : "var(--amber)";
+      if(p>0) timerRAF=requestAnimationFrame(tick); };
+    tick();
+    timeoutId=setTimeout(()=>round.onTimeout&&round.onTimeout(), limitMs);
+  } else { fill.style.transform="scaleX(1)"; fill.style.background="var(--panel2)"; }
+}
+function quitDrill(){ cancelAnimationFrame(timerRAF); clearTimeout(timeoutId); home(); }
+function lockChoices(){ document.querySelectorAll(".choice").forEach(b=>b.onclick=null); }
+function showJudge(kind, rt){
+  const j=document.getElementById("judge");
+  const names={perfect:"PERFECT",good:"GOOD",slow:"SLOW",miss:"MISS"};
+  j.className="judge "+kind;
+  j.innerHTML=`${names[kind]} ${rt!=null?`<span class="rt">${(rt/1000).toFixed(2)}s</span>`:""}`;
+}
+
+/* ================= Mode 1: ラベル瞬答 ================= */
+const N=10;
+function startLabel(){
+  round={mode:"label", items:weightedRound(N), i:0, results:[]};
+  stepLabel();
+}
+function stepLabel(){
+  const q=round.items[round.i];
+  const opts=shuffle([q.label, ...pickN(ALL_LABELS,3,[q.label])]);
+  drillFrame("ラベル瞬答", round.i, N,
+    `<div class="prompt-kicker">このラベルは？</div><div class="prompt-en">${q.en}</div>`,
+    `<div class="choices grid2">${opts.map(o=>`<button class="choice" data-v="${o}">${o}</button>`).join("")}</div>`,
+    5000);
+  round.onTimeout=()=>answerLabel(null);
+  document.querySelectorAll(".choice").forEach(b=>b.onclick=()=>answerLabel(b));
+}
+function answerLabel(btn){
+  cancelAnimationFrame(timerRAF); clearTimeout(timeoutId); lockChoices();
+  const q=round.items[round.i];
+  const rt=performance.now()-tStart;
+  const ok = btn && btn.dataset.v===q.label;
+  let kind = !ok? "miss" : rt<2000? "perfect" : rt<3500? "good" : "slow";
+  document.querySelectorAll(".choice").forEach(b=>{
+    if(b.dataset.v===q.label)b.classList.add("correct");
+    else if(b===btn)b.classList.add("wrong");
+    else b.classList.add("dimmed");
+  });
+  showJudge(kind, btn?rt:null);
+  document.getElementById("extra").innerHTML =
+    `<div class="wait-reveal"><span class="wl">待ち方</span>${q.wait}</div><div class="next-hint">タップで次へ</div>`;
+  const s=itemStat(q.id); s.seen++; if(ok)s.ok++; s.ms+=rt; save();
+  round.results.push({q, kind, rt: ok?rt:null});
+  const go=()=>{ main.onclick=null; round.i++; round.i<N? stepLabel() : resultScreen("ラベル瞬答", ()=>startLabel(), true); };
+  setTimeout(()=>{ main.onclick=go; }, 350);
+}
+
+/* ================= Mode 2: 待ち方ドリル ================= */
+function startWait(){
+  round={mode:"wait", items:weightedRound(N), i:0, results:[]};
+  stepWait();
+}
+function stepWait(){
+  const q=round.items[round.i];
+  const others=pickN(Q.filter(x=>x.label!==q.label).map(x=>x.wait),3,[q.wait]);
+  const opts=shuffle([q.wait, ...others]);
+  drillFrame("待ち方ドリル", round.i, N,
+    `<div class="prompt-kicker">ラベル：<span style="color:var(--amber)">${q.label}</span> — どこで何を待つ？</div><div class="prompt-en" style="font-size:16px">${q.en}</div>`,
+    `<div class="choices">${opts.map(o=>`<button class="choice small" data-v="${encodeURIComponent(o)}">${o}</button>`).join("")}</div>`,
+    12000);
+  round.onTimeout=()=>answerWait(null);
+  document.querySelectorAll(".choice").forEach(b=>b.onclick=()=>answerWait(b));
+}
+function answerWait(btn){
+  cancelAnimationFrame(timerRAF); clearTimeout(timeoutId); lockChoices();
+  const q=round.items[round.i];
+  const rt=performance.now()-tStart;
+  const ok = btn && decodeURIComponent(btn.dataset.v)===q.wait;
+  const kind = !ok? "miss" : rt<5000? "perfect" : rt<8000? "good":"slow";
+  document.querySelectorAll(".choice").forEach(b=>{
+    if(decodeURIComponent(b.dataset.v)===q.wait)b.classList.add("correct");
+    else if(b===btn)b.classList.add("wrong");
+    else b.classList.add("dimmed");
+  });
+  showJudge(kind, btn?rt:null);
+  document.getElementById("extra").innerHTML=`<div class="next-hint">タップで次へ</div>`;
+  const s=itemStat(q.id); s.seen++; if(ok)s.ok++; s.ms+=rt; save();
+  round.results.push({q, kind, rt: ok?rt:null});
+  const go=()=>{ main.onclick=null; round.i++; round.i<N? stepWait() : resultScreen("待ち方ドリル", ()=>startWait(), false); };
+  setTimeout(()=>{ main.onclick=go; }, 350);
+}
+
+/* ================= Mode 3: 合図キャッチ ================= */
+function startSignal(){
+  round={mode:"signal", items:shuffle(SIGNALS).slice(0,N), i:0, results:[]};
+  stepSignal();
+}
+function stepSignal(){
+  const s=round.items[round.i];
+  const opts=shuffle([s.next, ...pickN(ALL_NEXT,3,[s.next])]);
+  drillFrame("合図キャッチ", round.i, N,
+    `<div class="prompt-kicker">この合図の後に来るのは？</div><div class="prompt-en"><span class="hl">${s.sig}</span></div>`,
+    `<div class="choices grid2">${opts.map(o=>`<button class="choice" data-v="${o}">${o}</button>`).join("")}</div>`,
+    5000);
+  round.onTimeout=()=>answerSignal(null);
+  document.querySelectorAll(".choice").forEach(b=>b.onclick=()=>answerSignal(b));
+}
+function answerSignal(btn){
+  cancelAnimationFrame(timerRAF); clearTimeout(timeoutId); lockChoices();
+  const s=round.items[round.i];
+  const rt=performance.now()-tStart;
+  const ok = btn && btn.dataset.v===s.next;
+  const kind = !ok? "miss" : rt<2000? "perfect" : rt<3500? "good":"slow";
+  document.querySelectorAll(".choice").forEach(b=>{
+    if(b.dataset.v===s.next)b.classList.add("correct");
+    else if(b===btn)b.classList.add("wrong");
+    else b.classList.add("dimmed");
+  });
+  showJudge(kind, btn?rt:null);
+  document.getElementById("extra").innerHTML=
+    `<div class="wait-reveal"><span class="wl">使う設問</span>${s.use}</div><div class="next-hint">タップで次へ</div>`;
+  round.results.push({q:{plain:s.sig,label:s.next,id:null}, kind, rt: ok?rt:null});
+  const go=()=>{ main.onclick=null; round.i++; round.i<N? stepSignal() : resultScreen("合図キャッチ", ()=>startSignal(), false); };
+  setTimeout(()=>{ main.onclick=go; }, 350);
+}
+
+/* ================= result ================= */
+function resultScreen(modeName, retry, trackBest){
+  stats.rounds++; 
+  const res=round.results;
+  const okN=res.filter(r=>r.kind!=="miss").length;
+  const times=res.filter(r=>r.rt!=null).map(r=>r.rt);
+  const avg=times.length? times.reduce((a,b)=>a+b)/times.length : null;
+  if(trackBest && okN===res.length && avg!=null && (stats.best==null||avg<stats.best)) stats.best=Math.round(avg);
+  save();
+  main.innerHTML=`
+    <div class="result">
+      <h2>${modeName}</h2>
+      <div class="big">${okN}<small> / ${res.length}</small></div>
+      <div class="avg">平均反応 ${avg!=null?(avg/1000).toFixed(2)+"s":"–"}</div>
+      <div class="result-list">${res.map(r=>`
+        <div class="rl">
+          <span class="mark ${r.kind}">${r.kind.toUpperCase()}</span>
+          <span class="qq">${r.q.plain}</span>
+          <span class="ll">${r.q.label}</span>
+        </div>`).join("")}</div>
+      <button class="btn" onclick="(${retry})()">もう1ラウンド</button>
+      <button class="btn ghost" onclick="home()">ホームへ</button>
+    </div>`;
+}
+
+/* ================= reference ================= */
+function reference(){
+  const groups={};
+  Q.forEach(q=>{ (groups[q.label]=groups[q.label]||[]).push(q); });
+  main.innerHTML=`
+    <div class="drill-top"><span>ラベル一覧</span><button class="quit" onclick="home()">✕</button></div>
+    ${Object.entries(groups).map(([label,qs])=>`
+      <div class="ref-group"><h3>${label}</h3>
+        ${qs.map(q=>`<div class="ref-item"><div class="rq">${q.plain}</div><div class="rw"><b>待ち方：</b>${q.wait}</div></div>`).join("")}
+      </div>`).join("")}
+    <div class="ref-group"><h3>キラー合図</h3>
+      ${SIGNALS.map(s=>`<div class="ref-item"><div class="rq">${s.sig}</div><div class="rw"><b>${s.next}</b> ／ ${s.use}</div></div>`).join("")}
+    </div>`;
+  window.scrollTo(0,0);
+}
+
+home();
+</script>
+</body>
+</html>
